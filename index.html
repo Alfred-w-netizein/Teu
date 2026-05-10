@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Estudo — 1º Ano do Ensino Médio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', sans-serif; background: #f5f5f5; }
+
+  .header {
+    background: linear-gradient(135deg, #1a1a2e, #533483);
+    padding: 28px 20px 20px;
+    text-align: center;
+    color: #fff;
+  }
+  .header h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .header p { font-size: 13px; opacity: 0.8; }
+  .prog-bar { background: rgba(255,255,255,0.2); border-radius: 99px; height: 10px; margin: 14px 20px 4px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg,#e94560,#f5a623); border-radius: 99px; width: 0%; transition: width 0.4s; }
+  .prog-label { font-size: 12px; opacity: 0.8; margin-bottom: 4px; }
+
+  .tabs { display: flex; background: #fff; border-bottom: 2px solid #eee; overflow-x: auto; position: sticky; top: 0; z-index: 100; }
+  .tab { padding: 14px 18px; font-size: 13px; font-weight: 700; cursor: pointer; border: none; background: none; color: #888; border-bottom: 3px solid transparent; margin-bottom: -2px; font-family: 'Nunito', sans-serif; white-space: nowrap; flex-shrink: 0; }
+  .tab.active { color: #e94560; border-bottom-color: #e94560; }
+
+  .panel { display: none; padding: 16px; }
+  .panel.active { display: block; }
+
+  .tri-header { border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; color: #fff; }
+  .tri-header h2 { font-size: 20px; font-weight: 800; }
+  .tri-header p { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+
+  .materia { background: #fff; border-radius: 12px; margin-bottom: 14px; border: 2px solid #eee; overflow: hidden; }
+  .mat-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #fff; }
+  .mat-icon { font-size: 22px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px; flex-shrink: 0; }
+  .mat-title { font-size: 16px; font-weight: 800; flex: 1; }
+  .mat-prog { font-size: 12px; color: #999; font-weight: 600; }
+
+  .conteudos { padding: 0 16px 14px; }
+  .item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #eee; align-items: flex-start; }
+  .item:last-child { border-bottom: none; }
+  .chk { width: 28px; height: 28px; border-radius: 8px; border: 2px solid #ddd; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; transition: all 0.2s; }
+  .chk.done { background: #27ae60; border-color: #27ae60; color: #fff; }
+  .info { flex: 1; }
+  .info-title { font-size: 14px; font-weight: 800; color: #1a1a2e; margin-bottom: 4px; }
+  .info-title.done { text-decoration: line-through; color: #aaa; }
+  .info-desc { font-size: 12px; color: #666; line-height: 1.5; margin-bottom: 8px; }
+  .yt-btn { display: inline-flex; align-items: center; gap: 6px; background: #ff0000; color: #fff; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 6px; text-decoration: none; font-family: 'Nunito', sans-serif; }
+  .yt-btn:hover { background: #cc0000; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat { background: #fff; border-radius: 12px; padding: 14px; text-align: center; border: 2px solid #eee; }
+  .stat-n { font-size: 26px; font-weight: 800; }
+  .stat-l { font-size: 11px; color: #999; font-weight: 600; margin-top: 2px; }
+
+  .save-btn { position: fixed; bottom: 20px; right: 20px; background: linear-gradient(135deg, #e94560, #f5a623); color: #fff; border: none; border-radius: 50px; padding: 13px 22px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 20px rgba(233,69,96,0.5); font-family: 'Nunito', sans-serif; z-index: 999; }
+
+  .toast { position: fixed; bottom: 75px; right: 20px; background: #1a1a2e; color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 9999; }
+  .toast.show { opacity: 1; }
+
+  .overview-card { background: #fff; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; border: 2px solid #eee; }
+  .ov-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .ov-title { font-size: 15px; font-weight: 800; color: #1a1a2e; }
+  .ov-count { font-size: 12px; color: #999; }
+  .ov-bar { background: #f0f0f0; border-radius: 99px; height: 8px; overflow: hidden; }
+  .ov-fill { height: 100%; border-radius: 99px; transition: width 0.4s; }
+  .ov-pct { font-size: 12px; font-weight: 700; color: #e94560; margin-top: 5px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📚 Plano de Estudo — 1º Ano EM</h1>
+  <p>Clique em ✓ quando aprender cada conteúdo</p>
+  <div class="prog-bar"><div class="prog-fill" id="pFill"></div></div>
+  <div class="prog-label" id="pLabel">0% concluído</div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showPanel('p0',this)">📊 Geral</button>
+  <button class="tab" onclick="showPanel('p1',this)">📘 1º Trimestre</button>
+  <button class="tab" onclick="showPanel('p2',this)">📗 2º Trimestre</button>
+  <button class="tab" onclick="showPanel('p3',this)">📙 3º Trimestre</button>
+</div>
+
+<div class="panel active" id="p0">
+  <div class="stats">
+    <div class="stat"><div class="stat-n" id="s-tot" style="color:#1a1a2e">0</div><div class="stat-l">Total</div></div>
+    <div class="stat"><div class="stat-n" id="s-dn" style="color:#27ae60">0</div><div class="stat-l">Aprendidos</div></div>
+    <div class="stat"><div class="stat-n" id="s-pc" style="color:#e94560">0%</div><div class="stat-l">Progresso</div></div>
+  </div>
+  <div id="ov"></div>
+</div>
+
+<div class="panel" id="p1"></div>
+<div class="panel" id="p2"></div>
+<div class="panel" id="p3"></div>
+
+<button class="save-btn" onclick="salvar()">💾 Salvar Progresso</button>
+<div class="toast" id="toast"></div>
+
+<script>
+const MATERIAS = [
+  { nome:"Português", icon:"📝", cor:"#8e44ad", bg:"#f0e6f8" },
+  { nome:"Matemática", icon:"🔢", cor:"#2980b9", bg:"#e8f4fd" },
+  { nome:"História", icon:"🏛️", cor:"#c0392b", bg:"#fde8e6" },
+  { nome:"Geografia", icon:"🌍", cor:"#27ae60", bg:"#e8f8ee" },
+  { nome:"Biologia", icon:"🔬", cor:"#1abc9c", bg:"#e6f9f5" },
+  { nome:"Física", icon:"⚡", cor:"#e67e22", bg:"#fdf3e6" },
+  { nome:"Química", icon:"🧪", cor:"#9b59b6", bg:"#f3e8fd" },
+  { nome:"Arte", icon:"🎨", cor:"#e91e8c", bg:"#fde6f4" },
+  { nome:"Inglês", icon:"🇺🇸", cor:"#2c3e50", bg:"#eaecf0" },
+  { nome:"Filosofia", icon:"🦉", cor:"#7f8c8d", bg:"#eef0f0" },
+  { nome:"Sociologia", icon:"👥", cor:"#16a085", bg:"#e6f5f2" },
+  { nome:"Ed. Física", icon:"⚽", cor:"#f39c12", bg:"#fef9e6" },
+  { nome:"Est. Orientados", icon:"📖", cor:"#3498db", bg:"#e8f4fd" },
+  { nome:"PICS", icon:"🌱", cor:"#2ecc71", bg:"#e8fdf0" },
+  { nome:"Projeto de Vida", icon:"🎯", cor:"#e74c3c", bg:"#fdeae8" },
+  { nome:"Ferramentas/Trabalho", icon:"💼", cor:"#34495e", bg:"#eaecee" },
+];
+
+const CONTEUDOS = [
+  // Trimestre 1
+  [
+    // Português
+    [
+      {n:"Fonética e Fonologia", d:"Estudo dos sons da língua: vogais, consoantes, dígrafos e encontros consonantais.", v:"https://www.youtube.com/results?search_query=fonetica+fonologia+ensino+medio"},
+      {n:"Classes de palavras", d:"Substantivo, adjetivo, verbo, advérbio, artigo, pronome, numeral, preposição e conjunção.", v:"https://www.youtube.com/results?search_query=classes+de+palavras+ensino+medio"},
+      {n:"Interpretação de texto", d:"Intertextualidade, inferência, tema central e estrutura textual.", v:"https://www.youtube.com/results?search_query=interpretacao+de+texto+ensino+medio"},
+      {n:"Gêneros textuais narrativos", d:"Conto, crônica, romance: narrador, personagem, tempo, espaço e enredo.", v:"https://www.youtube.com/results?search_query=generos+textuais+narrativos+ensino+medio"},
+    ],
+    // Matemática
+    [
+      {n:"Conjuntos", d:"Representação, operações (união, interseção, diferença) e diagramas de Venn.", v:"https://www.youtube.com/results?search_query=conjuntos+matematica+ensino+medio"},
+      {n:"Funções — Conceito e domínio", d:"Definição de função, domínio, contradomínio e imagem.", v:"https://www.youtube.com/results?search_query=funcoes+matematica+1+ano"},
+      {n:"Função do 1º grau", d:"Forma geral, gráfico, taxa de variação e aplicações.", v:"https://www.youtube.com/results?search_query=funcao+1+grau+ensino+medio"},
+      {n:"Função do 2º grau", d:"Forma geral, vértice, discriminante e gráfico da parábola.", v:"https://www.youtube.com/results?search_query=funcao+2+grau+ensino+medio"},
+    ],
+    // História
+    [
+      {n:"Pré-história e primeiras civilizações", d:"Paleolítico, Neolítico, sedentarização e Mesopotâmia.", v:"https://www.youtube.com/results?search_query=pre+historia+primeiras+civilizacoes+ensino+medio"},
+      {n:"Egito e Grécia antigas", d:"Escravidão, faraó, democracia ateniense e cultura helênica.", v:"https://www.youtube.com/results?search_query=egito+grecia+antiga+ensino+medio"},
+      {n:"Roma Antiga", d:"República, Império, queda de Roma e herança romana.", v:"https://www.youtube.com/results?search_query=roma+antiga+ensino+medio"},
+      {n:"Idade Média", d:"Feudalismo, Igreja Católica, Cruzadas e sistema social medieval.", v:"https://www.youtube.com/results?search_query=idade+media+ensino+medio"},
+    ],
+    // Geografia
+    [
+      {n:"Cartografia e orientação", d:"Escalas, projeções cartográficas, coordenadas geográficas e fusos horários.", v:"https://www.youtube.com/results?search_query=cartografia+orientacao+ensino+medio"},
+      {n:"Geologia e estrutura da Terra", d:"Camadas internas, placas tectônicas, vulcanismo e terremotos.", v:"https://www.youtube.com/results?search_query=geologia+estrutura+terra+ensino+medio"},
+      {n:"Relevo e hidrografia", d:"Tipos de relevo brasileiro, bacias hidrográficas e recursos hídricos.", v:"https://www.youtube.com/results?search_query=relevo+hidrografia+brasil+ensino+medio"},
+      {n:"Clima e biomas", d:"Fatores climáticos, tipos de clima no Brasil e biomas brasileiros.", v:"https://www.youtube.com/results?search_query=clima+biomas+brasil+ensino+medio"},
+    ],
+    // Biologia
+    [
+      {n:"A ciência da vida", d:"Características dos seres vivos, biogênese x abiogênese e método científico.", v:"https://www.youtube.com/results?search_query=biologia+ciencia+da+vida+ensino+medio"},
+      {n:"Citologia — A Célula", d:"Célula procarionte e eucarionte, organelas e funções.", v:"https://www.youtube.com/results?search_query=citologia+celula+ensino+medio"},
+      {n:"Membrana plasmática", d:"Estrutura, transporte passivo e ativo, endocitose e exocitose.", v:"https://www.youtube.com/results?search_query=membrana+plasmatica+ensino+medio"},
+      {n:"Núcleo celular e DNA", d:"Cromatina, cromossomos, DNA, RNA e código genético.", v:"https://www.youtube.com/results?search_query=nucleo+celular+dna+ensino+medio"},
+    ],
+    // Física
+    [
+      {n:"Grandezas e medidas", d:"Grandezas escalares/vetoriais, sistemas de unidades e notação científica.", v:"https://www.youtube.com/results?search_query=grandezas+medidas+fisica+ensino+medio"},
+      {n:"Cinemática — MRU", d:"Posição, velocidade, tempo e gráficos do movimento retilíneo uniforme.", v:"https://www.youtube.com/results?search_query=mru+cinematica+fisica+ensino+medio"},
+      {n:"MRUV", d:"Aceleração, equações de Torricelli e gráficos do movimento uniformemente variado.", v:"https://www.youtube.com/results?search_query=mruv+fisica+ensino+medio"},
+      {n:"Queda livre e lançamento", d:"Gravidade, tempo de queda, lançamento horizontal e oblíquo.", v:"https://www.youtube.com/results?search_query=queda+livre+lancamento+fisica+ensino+medio"},
+    ],
+    // Química
+    [
+      {n:"Matéria e energia", d:"Propriedades físicas e químicas, estados da matéria e mudanças de estado.", v:"https://www.youtube.com/results?search_query=materia+energia+quimica+ensino+medio"},
+      {n:"Tabela periódica", d:"Organização, famílias, períodos e propriedades periódicas.", v:"https://www.youtube.com/results?search_query=tabela+periodica+quimica+ensino+medio"},
+      {n:"Ligações químicas", d:"Iônica, covalente e metálica: formação e propriedades.", v:"https://www.youtube.com/results?search_query=ligacoes+quimicas+ensino+medio"},
+      {n:"Ácidos e Bases", d:"Teoria de Arrhenius, propriedades de ácidos e bases, pH e pOH.", v:"https://www.youtube.com/results?search_query=acidos+bases+quimica+ensino+medio"},
+    ],
+    // Arte
+    [
+      {n:"Arte pré-histórica e antiga", d:"Pinturas rupestres, arte egípcia, grega e romana.", v:"https://www.youtube.com/results?search_query=arte+pre+historica+antiga+ensino+medio"},
+      {n:"Arte medieval e renascentista", d:"Arte gótica, Renascimento, perspectiva e grandes artistas.", v:"https://www.youtube.com/results?search_query=arte+medieval+renascimento+ensino+medio"},
+      {n:"Linguagens artísticas", d:"Artes visuais, teatro, dança e música: elementos fundamentais.", v:"https://www.youtube.com/results?search_query=linguagens+artisticas+ensino+medio"},
+    ],
+    // Inglês
+    [
+      {n:"Simple Present", d:"Estrutura afirmativa, negativa e interrogativa e usos do presente simples.", v:"https://www.youtube.com/results?search_query=simple+present+ingles+ensino+medio"},
+      {n:"Simple Past", d:"Verbos regulares e irregulares, estrutura e uso do passado simples.", v:"https://www.youtube.com/results?search_query=simple+past+ingles+ensino+medio"},
+      {n:"Vocabulário e Reading", d:"Estratégias de leitura, cognatos e vocabulário cotidiano.", v:"https://www.youtube.com/results?search_query=vocabulario+reading+ingles+ensino+medio"},
+    ],
+    // Filosofia
+    [
+      {n:"O que é Filosofia?", d:"Origem, conceito, atitude filosófica e diferença entre mito e filosofia.", v:"https://www.youtube.com/results?search_query=o+que+e+filosofia+ensino+medio"},
+      {n:"Pré-socráticos", d:"Tales, Heráclito, Parmênides e a busca pelo arché.", v:"https://www.youtube.com/results?search_query=pre+socraticos+filosofia+ensino+medio"},
+      {n:"Sócrates e Platão", d:"Maiêutica socrática, Teoria das Ideias e Alegoria da Caverna.", v:"https://www.youtube.com/results?search_query=socrates+platao+filosofia+ensino+medio"},
+    ],
+    // Sociologia
+    [
+      {n:"O que é Sociologia?", d:"Surgimento, objeto de estudo e fundadores: Comte, Durkheim, Marx e Weber.", v:"https://www.youtube.com/results?search_query=o+que+e+sociologia+ensino+medio"},
+      {n:"Cultura e sociedade", d:"Conceito de cultura, etnocentrismo, relativismo cultural e identidade.", v:"https://www.youtube.com/results?search_query=cultura+sociedade+sociologia+ensino+medio"},
+      {n:"Socialização", d:"Processos de socialização primária e secundária e instituições sociais.", v:"https://www.youtube.com/results?search_query=socializacao+sociologia+ensino+medio"},
+    ],
+    // Ed. Física
+    [
+      {n:"Cultura corporal do movimento", d:"Esporte, jogo, ginástica, dança e luta como práticas culturais.", v:"https://www.youtube.com/results?search_query=cultura+corporal+movimento+educacao+fisica"},
+      {n:"Saúde e qualidade de vida", d:"Sedentarismo, atividade física, alimentação saudável e bem-estar.", v:"https://www.youtube.com/results?search_query=saude+qualidade+de+vida+educacao+fisica"},
+    ],
+    // Est. Orientados
+    [
+      {n:"Organização e planejamento", d:"Técnicas de estudo, gestão do tempo e criação de rotina de estudos.", v:"https://www.youtube.com/results?search_query=tecnicas+de+estudo+organizacao+ensino+medio"},
+      {n:"Leitura e interpretação", d:"Leitura ativa, resumo, mapa mental e fichamento.", v:"https://www.youtube.com/results?search_query=tecnicas+de+leitura+resumo+mapa+mental"},
+    ],
+    // PICS
+    [
+      {n:"Práticas integrativas", d:"Introdução às práticas como yoga, meditação e saúde integrativa.", v:"https://www.youtube.com/results?search_query=praticas+integrativas+saude+escola"},
+      {n:"Autocuidado e emoções", d:"Inteligência emocional, autocuidado e saúde mental na adolescência.", v:"https://www.youtube.com/results?search_query=autocuidado+inteligencia+emocional+adolescencia"},
+    ],
+    // Projeto de Vida
+    [
+      {n:"Autoconhecimento", d:"Quem sou eu? Valores, sonhos, potencialidades e limitações.", v:"https://www.youtube.com/results?search_query=autoconhecimento+projeto+de+vida+ensino+medio"},
+      {n:"Definindo meu projeto", d:"Metas de curto, médio e longo prazo e mapa do futuro.", v:"https://www.youtube.com/results?search_query=projeto+de+vida+metas+ensino+medio"},
+    ],
+    // Ferramentas
+    [
+      {n:"Mundo do trabalho", d:"Evolução do trabalho, mercado atual e profissões do futuro.", v:"https://www.youtube.com/results?search_query=mundo+do+trabalho+profissoes+futuro+ensino+medio"},
+      {n:"Comunicação profissional", d:"Comunicação verbal e não-verbal, escrita profissional e networking.", v:"https://www.youtube.com/results?search_query=comunicacao+profissional+ensino+medio"},
+    ],
+  ],
+  // Trimestre 2
+  [
+    [{n:"Ortografia e acentuação",d:"Regras de acentuação gráfica, uso do hífen e novo acordo ortográfico.",v:"https://www.youtube.com/results?search_query=ortografia+acentuacao+ensino+medio"},{n:"Sintaxe — Termos essenciais",d:"Sujeito, predicado, predicativo e tipos de sujeito.",v:"https://www.youtube.com/results?search_query=sintaxe+sujeito+predicado+ensino+medio"},{n:"Figuras de linguagem",d:"Metáfora, metonímia, antítese, hipérbole, ironia e personificação.",v:"https://www.youtube.com/results?search_query=figuras+de+linguagem+ensino+medio"},{n:"Texto argumentativo",d:"Dissertação, artigo de opinião: tese, argumentos e conclusão.",v:"https://www.youtube.com/results?search_query=texto+argumentativo+dissertacao+ensino+medio"}],
+    [{n:"Função exponencial",d:"Definição, crescimento, decrescimento e aplicações (juros, população).",v:"https://www.youtube.com/results?search_query=funcao+exponencial+ensino+medio"},{n:"Função logarítmica",d:"Logaritmo, propriedades, mudança de base e gráfico.",v:"https://www.youtube.com/results?search_query=funcao+logaritmica+ensino+medio"},{n:"Progressão Aritmética (PA)",d:"Razão, termo geral, soma dos termos e aplicações.",v:"https://www.youtube.com/results?search_query=progressao+aritmetica+ensino+medio"},{n:"Progressão Geométrica (PG)",d:"Razão, termo geral, soma dos termos e aplicações.",v:"https://www.youtube.com/results?search_query=progressao+geometrica+ensino+medio"}],
+    [{n:"Renascimento e Reforma",d:"Humanismo, Lutero, Calvino e as guerras religiosas.",v:"https://www.youtube.com/results?search_query=renascimento+reforma+protestante+ensino+medio"},{n:"Expansão marítima",d:"Grandes navegações, Tratado de Tordesilhas e colonização.",v:"https://www.youtube.com/results?search_query=expansao+maritima+ensino+medio"},{n:"Brasil colonial",d:"Capitanias, governo-geral, economia açucareira e sociedade colonial.",v:"https://www.youtube.com/results?search_query=brasil+colonial+ensino+medio"},{n:"Iluminismo e Revoluções",d:"Iluminismo, Revolução Americana, Francesa e seus impactos.",v:"https://www.youtube.com/results?search_query=iluminismo+revolucoes+ensino+medio"}],
+    [{n:"Globalização",d:"Conceito, etapas, impactos econômicos, culturais e sociais.",v:"https://www.youtube.com/results?search_query=globalizacao+ensino+medio"},{n:"Geopolítica mundial",d:"Blocos econômicos, organismos internacionais e conflitos geopolíticos.",v:"https://www.youtube.com/results?search_query=geopolitica+mundial+ensino+medio"},{n:"População mundial",d:"Crescimento demográfico, migrações, IDH e desigualdade.",v:"https://www.youtube.com/results?search_query=populacao+mundial+ensino+medio"},{n:"Urbanização",d:"Processo de urbanização, megalópoles, favelas e metropolização.",v:"https://www.youtube.com/results?search_query=urbanizacao+ensino+medio"}],
+    [{n:"Divisão celular — Mitose",d:"Fases da mitose, importância e comparação com meiose.",v:"https://www.youtube.com/results?search_query=mitose+divisao+celular+ensino+medio"},{n:"Meiose",d:"Fases, importância para a reprodução sexuada e variabilidade genética.",v:"https://www.youtube.com/results?search_query=meiose+ensino+medio"},{n:"Síntese proteica",d:"Transcrição e tradução do DNA: como as proteínas são fabricadas.",v:"https://www.youtube.com/results?search_query=sintese+proteica+ensino+medio"},{n:"Metabolismo energético",d:"Fotossíntese, respiração celular e fermentação.",v:"https://www.youtube.com/results?search_query=fotossintese+respiracao+celular+ensino+medio"}],
+    [{n:"Leis de Newton",d:"1ª, 2ª e 3ª leis: inércia, F=ma e ação-reação.",v:"https://www.youtube.com/results?search_query=leis+de+newton+ensino+medio"},{n:"Forças: peso, normal, atrito",d:"Tipos de forças, plano inclinado e força de atrito.",v:"https://www.youtube.com/results?search_query=forcas+peso+normal+atrito+fisica+ensino+medio"},{n:"Trabalho e energia",d:"Trabalho de uma força, energia cinética, potencial e conservação.",v:"https://www.youtube.com/results?search_query=trabalho+energia+fisica+ensino+medio"},{n:"Potência e rendimento",d:"Definição de potência, unidades e cálculo de rendimento.",v:"https://www.youtube.com/results?search_query=potencia+rendimento+fisica+ensino+medio"}],
+    [{n:"Óxidos e Sais",d:"Classificação, nomenclatura e propriedades de óxidos e sais.",v:"https://www.youtube.com/results?search_query=oxidos+sais+quimica+ensino+medio"},{n:"Reações químicas",d:"Tipos: síntese, análise, deslocamento e dupla troca.",v:"https://www.youtube.com/results?search_query=reacoes+quimicas+ensino+medio"},{n:"Estequiometria",d:"Lei da conservação, relações molares e cálculos estequiométricos.",v:"https://www.youtube.com/results?search_query=estequiometria+quimica+ensino+medio"},{n:"Soluções",d:"Soluto, solvente, concentração mol/L e mol/kg, diluições.",v:"https://www.youtube.com/results?search_query=solucoes+quimica+ensino+medio"}],
+    [{n:"Modernismo e vanguardas",d:"Impressionismo, Cubismo, Surrealismo e Arte Abstrata.",v:"https://www.youtube.com/results?search_query=modernismo+vanguardas+arte+ensino+medio"},{n:"Arte brasileira",d:"Semana de Arte Moderna de 1922, Tarsila do Amaral e Di Cavalcanti.",v:"https://www.youtube.com/results?search_query=arte+brasileira+modernismo+1922"},{n:"Arte contemporânea",d:"Arte conceitual, performance, instalação e street art.",v:"https://www.youtube.com/results?search_query=arte+contemporanea+ensino+medio"}],
+    [{n:"Present Continuous",d:"Estrutura, uso e diferenças com o Simple Present.",v:"https://www.youtube.com/results?search_query=present+continuous+ingles+ensino+medio"},{n:"Future — Will e Going to",d:"Diferença e uso dos dois futuros em inglês.",v:"https://www.youtube.com/results?search_query=future+will+going+to+ingles+ensino+medio"},{n:"Modal verbs",d:"Can, could, may, must, should: significados e usos.",v:"https://www.youtube.com/results?search_query=modal+verbs+ingles+ensino+medio"}],
+    [{n:"Aristóteles",d:"Lógica aristotélica, silogismo, ética das virtudes e política.",v:"https://www.youtube.com/results?search_query=aristoteles+filosofia+ensino+medio"},{n:"Filosofia Moderna",d:"Descartes, empirismo de Locke e Hume, e Kant.",v:"https://www.youtube.com/results?search_query=filosofia+moderna+descartes+kant"},{n:"Ética e moral",d:"Conceito de ética, moral, valores e dilemas éticos.",v:"https://www.youtube.com/results?search_query=etica+moral+filosofia+ensino+medio"}],
+    [{n:"Estratificação social",d:"Classes sociais, castas, estamentos e mobilidade social.",v:"https://www.youtube.com/results?search_query=estratificacao+social+sociologia+ensino+medio"},{n:"Desigualdade e exclusão",d:"Pobreza, exclusão social, racismo e desigualdade de gênero.",v:"https://www.youtube.com/results?search_query=desigualdade+social+sociologia+ensino+medio"},{n:"Trabalho e alienação",d:"Marx e a alienação do trabalhador, capitalismo e mais-valia.",v:"https://www.youtube.com/results?search_query=trabalho+alienacao+marx+sociologia"}],
+    [{n:"Esportes coletivos",d:"Regras, táticas e fair play no voleibol, basquete e futsal.",v:"https://www.youtube.com/results?search_query=esportes+coletivos+educacao+fisica"},{n:"Corpo e movimento",d:"Anatomia básica, postura, aquecimento e prevenção de lesões.",v:"https://www.youtube.com/results?search_query=corpo+movimento+anatomia+educacao+fisica"}],
+    [{n:"Resolução de problemas",d:"Metodologia, raciocínio lógico e pensamento crítico.",v:"https://www.youtube.com/results?search_query=resolucao+problemas+pensamento+critico"},{n:"Produção textual",d:"Como escrever bem: coesão, coerência e argumentação.",v:"https://www.youtube.com/results?search_query=producao+textual+escrita+ensino+medio"}],
+    [{n:"Corpo e mente",d:"Conexão mente-corpo, estresse, ansiedade e técnicas de relaxamento.",v:"https://www.youtube.com/results?search_query=ansiedade+relaxamento+adolescente"},{n:"Alimentação e saúde",d:"Nutrição básica, alimentação saudável e seus impactos no desempenho.",v:"https://www.youtube.com/results?search_query=alimentacao+saudavel+adolescentes"}],
+    [{n:"Escolhas e decisões",d:"Como tomar boas decisões, análise de riscos e oportunidades.",v:"https://www.youtube.com/results?search_query=tomada+de+decisoes+projeto+de+vida"},{n:"Protagonismo juvenil",d:"Liderança, cidadania ativa e como ser protagonista da própria história.",v:"https://www.youtube.com/results?search_query=protagonismo+juvenil+ensino+medio"}],
+    [{n:"Currículo e entrevistas",d:"Como montar um currículo, LinkedIn e como se comportar em entrevistas.",v:"https://www.youtube.com/results?search_query=curriculo+entrevista+emprego+jovem"},{n:"Empreendedorismo",d:"Conceito, MVP, startups e inovação.",v:"https://www.youtube.com/results?search_query=empreendedorismo+jovem+startup"}],
+  ],
+  // Trimestre 3
+  [
+    [{n:"Concordância verbal e nominal",d:"Regras de concordância, casos especiais e exceções.",v:"https://www.youtube.com/results?search_query=concordancia+verbal+nominal+ensino+medio"},{n:"Regência verbal e nominal",d:"Verbos que exigem preposição e a regência correta.",v:"https://www.youtube.com/results?search_query=regencia+verbal+nominal+ensino+medio"},{n:"Crase",d:"Quando usar, quando não usar e os casos especiais.",v:"https://www.youtube.com/results?search_query=crase+ensino+medio+regras"},{n:"Literatura — Quinhentismo",d:"Carta de Pero Vaz de Caminha, poesia jesuítica e teatro de Anchieta.",v:"https://www.youtube.com/results?search_query=literatura+brasileira+quinhentismo+ensino+medio"}],
+    [{n:"Trigonometria",d:"Seno, cosseno, tangente, Lei dos Senos e dos Cossenos.",v:"https://www.youtube.com/results?search_query=trigonometria+triangulo+ensino+medio"},{n:"Análise combinatória",d:"Princípio fundamental da contagem, permutação, combinação e arranjo.",v:"https://www.youtube.com/results?search_query=analise+combinatoria+ensino+medio"},{n:"Probabilidade",d:"Espaço amostral, eventos e regras de probabilidade.",v:"https://www.youtube.com/results?search_query=probabilidade+matematica+ensino+medio"},{n:"Estatística",d:"Média, mediana, moda, variância, desvio padrão e gráficos.",v:"https://www.youtube.com/results?search_query=estatistica+media+mediana+ensino+medio"}],
+    [{n:"Revolução Industrial",d:"1ª e 2ª Revoluções, capitalismo, proletariado e condições de trabalho.",v:"https://www.youtube.com/results?search_query=revolucao+industrial+ensino+medio"},{n:"Brasil Império",d:"Independência, Primeiro e Segundo Reinado, Abolição e República.",v:"https://www.youtube.com/results?search_query=brasil+imperio+ensino+medio"},{n:"1ª Guerra Mundial",d:"Causas, blocos, trincheiras e Tratado de Versalhes.",v:"https://www.youtube.com/results?search_query=primeira+guerra+mundial+ensino+medio"},{n:"Revolução Russa e Totalitarismos",d:"Revolução de 1917, Stalin, Nazismo e Fascismo.",v:"https://www.youtube.com/results?search_query=revolucao+russa+nazismo+fascismo+ensino+medio"}],
+    [{n:"Recursos naturais e energia",d:"Fontes de energia renováveis e não-renováveis, matriz energética.",v:"https://www.youtube.com/results?search_query=recursos+naturais+energia+ensino+medio"},{n:"Questões ambientais",d:"Desmatamento, aquecimento global, mudanças climáticas e sustentabilidade.",v:"https://www.youtube.com/results?search_query=questoes+ambientais+sustentabilidade+ensino+medio"},{n:"Geopolítica do Brasil",d:"Divisão regional, IBGE, regiões geoeconômicas e fronteiras.",v:"https://www.youtube.com/results?search_query=geopolitica+brasil+regioes+ensino+medio"},{n:"Industrialização e agropecuária",d:"Industrialização brasileira, agronegócio e concentração fundiária.",v:"https://www.youtube.com/results?search_query=industrializacao+agropecuaria+brasil+ensino+medio"}],
+    [{n:"Genética mendeliana",d:"1ª e 2ª Lei de Mendel, dominância e recessividade.",v:"https://www.youtube.com/results?search_query=genetica+mendeliana+ensino+medio"},{n:"Herança e variações",d:"Alelos múltiplos, codominância, herança ligada ao sexo.",v:"https://www.youtube.com/results?search_query=heranca+genetica+variacao+ensino+medio"},{n:"Evolução biológica",d:"Darwin, seleção natural, teoria sintética e evidências.",v:"https://www.youtube.com/results?search_query=evolucao+biologica+darwin+ensino+medio"},{n:"Ecologia",d:"Ecossistemas, cadeias alimentares, biomas e desequilíbrios.",v:"https://www.youtube.com/results?search_query=ecologia+ecossistemas+ensino+medio"}],
+    [{n:"Temperatura e calor",d:"Termometria, escalas, calor sensível e latente.",v:"https://www.youtube.com/results?search_query=temperatura+calor+fisica+ensino+medio"},{n:"Termodinâmica",d:"Leis da termodinâmica, máquinas térmicas e entropia.",v:"https://www.youtube.com/results?search_query=termodinamica+fisica+ensino+medio"},{n:"Ondas",d:"Classificação, grandezas (frequência, comprimento, amplitude) e som.",v:"https://www.youtube.com/results?search_query=ondas+fisica+ensino+medio"},{n:"Óptica geométrica",d:"Reflexão, refração, lentes e espelhos.",v:"https://www.youtube.com/results?search_query=optica+geometrica+ensino+medio"}],
+    [{n:"Eletroquímica",d:"Oxidação e redução, pilhas e eletrólise.",v:"https://www.youtube.com/results?search_query=eletroquimica+pilhas+eletrolise+ensino+medio"},{n:"Cinética química",d:"Velocidade das reações, fatores que interferem e catalisadores.",v:"https://www.youtube.com/results?search_query=cinetica+quimica+ensino+medio"},{n:"Equilíbrio químico",d:"Constante de equilíbrio, Le Chatelier e deslocamentos.",v:"https://www.youtube.com/results?search_query=equilibrio+quimico+ensino+medio"},{n:"Química orgânica",d:"Carbono, cadeias carbônicas, hidrocarbonetos e nomenclatura.",v:"https://www.youtube.com/results?search_query=quimica+organica+introducao+ensino+medio"}],
+    [{n:"Música brasileira",d:"Choro, Samba, Bossa Nova, MPB e gêneros regionais.",v:"https://www.youtube.com/results?search_query=musica+brasileira+historia+ensino+medio"},{n:"Teatro e cinema",d:"História do teatro, cinema brasileiro e linguagem audiovisual.",v:"https://www.youtube.com/results?search_query=teatro+cinema+brasileiro+ensino+medio"},{n:"Arte digital",d:"Design gráfico, fotografia, mídias digitais e redes sociais.",v:"https://www.youtube.com/results?search_query=arte+digital+midia+ensino+medio"}],
+    [{n:"Present Perfect",d:"Estrutura, uso e diferença com o Simple Past.",v:"https://www.youtube.com/results?search_query=present+perfect+ingles+ensino+medio"},{n:"Passive Voice",d:"Voz passiva: formação e usos nos principais tempos verbais.",v:"https://www.youtube.com/results?search_query=passive+voice+ingles+ensino+medio"},{n:"Writing e Speaking",d:"Produção escrita e oral: como escrever e falar em inglês.",v:"https://www.youtube.com/results?search_query=writing+speaking+ingles+ensino+medio"}],
+    [{n:"Filosofia Contemporânea",d:"Existencialismo, Nietzsche, Sartre e o pós-modernismo.",v:"https://www.youtube.com/results?search_query=filosofia+contemporanea+nietzsche+sartre"},{n:"Política e cidadania",d:"Estado, democracia, direitos e deveres do cidadão.",v:"https://www.youtube.com/results?search_query=filosofia+politica+democracia+cidadania"},{n:"Filosofia da ciência",d:"Método científico, paradigmas e a relação ciência-verdade.",v:"https://www.youtube.com/results?search_query=filosofia+da+ciencia+ensino+medio"}],
+    [{n:"Movimentos sociais",d:"Conceito, tipos de movimentos sociais e exemplos históricos.",v:"https://www.youtube.com/results?search_query=movimentos+sociais+sociologia+ensino+medio"},{n:"Política e poder",d:"Estado, poder, democracia e as formas de governo.",v:"https://www.youtube.com/results?search_query=politica+poder+estado+sociologia"},{n:"Mídia e sociedade",d:"A influência da mídia, fake news, redes sociais e opinião pública.",v:"https://www.youtube.com/results?search_query=midia+sociedade+fake+news+sociologia"}],
+    [{n:"Esportes individuais",d:"Atletismo, natação e ginástica: regras, história e modalidades.",v:"https://www.youtube.com/results?search_query=esportes+individuais+atletismo+educacao+fisica"},{n:"Jogos e cultura corporal",d:"Jogos tradicionais, brincadeiras populares e lazer.",v:"https://www.youtube.com/results?search_query=jogos+tradicionais+cultura+corporal"}],
+    [{n:"Preparação para vestibular",d:"Simulados, estratégias de prova e gestão do tempo.",v:"https://www.youtube.com/results?search_query=estrategias+vestibular+enem+preparacao"},{n:"Revisão e recuperação",d:"Como revisar conteúdos eficientemente e sanar dúvidas.",v:"https://www.youtube.com/results?search_query=como+revisar+para+provas+ensino+medio"}],
+    [{n:"Projetos comunitários",d:"Cidadania, voluntariado e impacto social de ações coletivas.",v:"https://www.youtube.com/results?search_query=projetos+comunitarios+voluntariado+ensino+medio"},{n:"Reflexão e gratidão",d:"Práticas de bem-estar, diário de gratidão e retrospectiva do ano.",v:"https://www.youtube.com/results?search_query=gratidao+bem+estar+reflexao+adolescente"}],
+    [{n:"Escolha profissional",d:"Profissões, mercado de trabalho, vestibular, ENEM e SISU.",v:"https://www.youtube.com/results?search_query=escolha+profissional+enem+vestibular"},{n:"Portfólio de vida",d:"Como registrar conquistas, aprendizados e construir um portfólio pessoal.",v:"https://www.youtube.com/results?search_query=portfolio+projeto+de+vida+ensino+medio"}],
+    [{n:"Tecnologia e inovação",d:"Programação básica, IA, big data e o impacto da tecnologia.",v:"https://www.youtube.com/results?search_query=tecnologia+inovacao+programacao+ensino+medio"},{n:"Soft skills",d:"Criatividade, colaboração, resiliência e habilidades socioemocionais.",v:"https://www.youtube.com/results?search_query=soft+skills+habilidades+socioemocionais"}],
+  ]
+];
+
+const TRI_HEADERS = [
+  {label:"1º Trimestre", period:"Fevereiro — Abril", bg:"linear-gradient(135deg,#1a1a2e,#533483)"},
+  {label:"2º Trimestre", period:"Maio — Julho", bg:"linear-gradient(135deg,#0f3460,#e94560)"},
+  {label:"3º Trimestre", period:"Agosto — Novembro", bg:"linear-gradient(135deg,#533483,#e94560)"},
+];
+
+let STATE = {};
+try { STATE = JSON.parse(localStorage.getItem('plano_em_2025')||'{}'); } catch(e){}
+
+function key(t,m,c){ return `${t}_${m}_${c}`; }
+function isDone(t,m,c){ return !!STATE[key(t,m,c)]; }
+
+function toggle(t,m,c){
+  const k = key(t,m,c);
+  STATE[k] = !STATE[k];
+  const btn = document.getElementById('btn_'+k);
+  const title = document.getElementById('ttl_'+k);
+  if(STATE[k]){ btn.textContent='✓'; btn.classList.add('done'); title.classList.add('done'); }
+  else { btn.textContent=''; btn.classList.remove('done'); title.classList.remove('done'); }
+  updateCount(t,m);
+  updateProgress();
+  try{ localStorage.setItem('plano_em_2025', JSON.stringify(STATE)); }catch(e){}
+}
+
+function updateCount(t,m){
+  const mat = CONTEUDOS[t][m];
+  const done = mat.filter((_,c)=>isDone(t,m,c)).length;
+  const el = document.getElementById('cnt_'+t+'_'+m);
+  if(el) el.textContent = done+'/'+mat.length+' ✓';
+}
+
+function updateProgress(){
+  let tot=0,dn=0;
+  CONTEUDOS.forEach((tri,t)=>tri.forEach((mat,m)=>mat.forEach((_,c)=>{tot++;if(isDone(t,m,c))dn++;})));
+  const pct=tot>0?Math.round(dn/tot*100):0;
+  document.getElementById('pFill').style.width=pct+'%';
+  document.getElementById('pLabel').textContent=pct+'% concluído ('+dn+'/'+tot+')';
+  document.getElementById('s-tot').textContent=tot;
+  document.getElementById('s-dn').textContent=dn;
+  document.getElementById('s-pc').textContent=pct+'%';
+  buildOverview();
+}
+
+function buildOverview(){
+  let html='';
+  CONTEUDOS.forEach((tri,t)=>{
+    let td=0,tt=0;
+    tri.forEach((mat,m)=>mat.forEach((_,c)=>{tt++;if(isDone(t,m,c))td++;}));
+    const pct=tt>0?Math.round(td/tt*100):0;
+    const h=TRI_HEADERS[t];
+    html+=`<div class="overview-card">
+      <div class="ov-row"><span class="ov-title">${h.label}</span><span class="ov-count">${td}/${tt} conteúdos</span></div>
+      <div class="ov-bar"><div class="ov-fill" style="width:${pct}%;background:${h.bg}"></div></div>
+      <div class="ov-pct">${pct}% completo</div>
+    </div>`;
+  });
+  document.getElementById('ov').innerHTML=html;
+}
+
+function buildPanel(t){
+  const h = TRI_HEADERS[t];
+  let total=0;
+  CONTEUDOS[t].forEach(m=>total+=m.length);
+  let html=`<div class="tri-header" style="background:${h.bg}">
+    <h2>${h.label}</h2>
+    <p>📅 ${h.period} &nbsp;·&nbsp; ${MATERIAS.length} matérias &nbsp;·&nbsp; ${total} conteúdos</p>
+  </div>`;
+  CONTEUDOS[t].forEach((mat,m)=>{
+    const info = MATERIAS[m];
+    const done=mat.filter((_,c)=>isDone(t,m,c)).length;
+    html+=`<div class="materia">
+      <div class="mat-head" style="border-left:5px solid ${info.cor};background:${info.bg}">
+        <div class="mat-icon">${info.icon}</div>
+        <div class="mat-title" style="color:${info.cor}">${info.nome}</div>
+        <div class="mat-prog" id="cnt_${t}_${m}">${done}/${mat.length} ✓</div>
+      </div>
+      <div class="conteudos">`;
+    mat.forEach((c,ci)=>{
+      const k=key(t,m,ci);
+      const done=isDone(t,m,ci);
+      html+=`<div class="item">
+        <button class="chk ${done?'done':''}" id="btn_${k}" onclick="toggle(${t},${m},${ci})">${done?'✓':''}</button>
+        <div class="info">
+          <div class="info-title ${done?'done':''}" id="ttl_${k}">${c.n}</div>
+          <div class="info-desc">${c.d}</div>
+          <a class="yt-btn" href="${c.v}" target="_blank">▶ Videoaula no YouTube</a>
+        </div>
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+  document.getElementById('p'+(t+1)).innerHTML=html;
+}
+
+function showPanel(id, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function salvar(){
+  try{
+    localStorage.setItem('plano_em_2025', JSON.stringify(STATE));
+    toast('✅ Progresso salvo no navegador!');
+  }catch(e){
+    toast('❌ Erro ao salvar');
+  }
+}
+
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2500);
+}
+
+buildPanel(0); buildPanel(1); buildPanel(2);
+updateProgress();
+</script>
+</body>
+</html>
